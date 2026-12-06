@@ -132,7 +132,7 @@ def main():
     required = ["README.md", "LICENSE", "assets/README.md", "docs/00-origin.md",
                 "docs/01-architecture.md", "docs/02-model-routing.md", "docs/03-workflow.md",
                 "docs/04-intent-shortcut.md", "docs/05-operations.md", "docs/06-pitfalls.md",
-                "docs/07-sources.md", "docs/08-publication.md", "docs/09-validation.md",
+                "docs/07-sources.md",
                 "templates/task.md", "templates/advisory.md", "templates/fact-pack.md",
                 "templates/receipt.md", "templates/profiles.json", "scripts/launch-worker.ps1"]
     for rel in required:

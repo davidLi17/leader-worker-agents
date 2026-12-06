@@ -1,12 +1,12 @@
-# Intent Relay · AI 研发协作实践
+# AI 研发协作实践与开源工具
 
-![Intent Relay：把原始目标传给每一位协作者](assets/01-cover.png)
+![把原始目标传给每一位协作者](assets/01-cover.png)
 
 **让 Leader 保持判断力，让 Worker 完成执行，让用户原话一路直达。**
 
 这套实践把用户、Leader、Herdr 调度、Worker 和按需参与的双模型智囊团组织成一个研发团队。Antigravity 中的 Gemini 4 Neon 或 Claude Code 中的 Claude Opus 5.5 都可以担任 Leader；Herdr 承接独立终端与任务交接，Worker 按任务选择模型。
 
-仓库提供协作方案、提示词、配置示例、检查脚本和 AI 插画。当前交付状态为**本地已准备，公开发布待审核**。每次任务是否真正投入使用，以运行环境和用户可见结果验收。
+仓库提供协作方案、提示词、配置示例、检查脚本和 AI 插画。每次任务是否真正投入使用，以运行环境和用户可见结果验收。
 
 ## 一、为什么需要这套协作方式
 
@@ -25,7 +25,7 @@ flowchart TB
     H --> W[Worker：取证、实现、验证]
     W -->|结论、成品、证据索引| H
     H -->|简短回执| L
-    L -. 按需召集 .-> A[智囊团：双模型只读审查]
+    L -. 按需召集 .-> A[智囊团：双模型只审不干活]
     A -. 共识、分歧、反证 .-> L
     U ==>|用户原话逐字直达| W
     U ==>|用户原话逐字直达| A
@@ -44,19 +44,21 @@ Leader 可以查看 Worker 整理的关键证据；大量日志、图片和工�
 
 ## 三、模型怎么选
 
-下面是本实践的配置约定。型号、账号可用性和实际运行档位须在派发前后核对；缺少某一型号时记录缺口，由 Leader 决定，保持型号透明。
+下面的模型分工是作者基于实测与评测作出的判断，按各类工作的能力、速度和成本选择。
 
 | 工作 | 模型 / 客户端 | 思考深度 | 速度档位 |
 | --- | --- | --- | --- |
 | Leader 方案 A | Gemini 4 Neon / Antigravity（agy） | 显式记录当前设置 | 显式记录当前设置 |
 | Leader 方案 B | Claude Opus 5.5 / Claude Code | 显式记录当前设置 | 显式记录当前设置 |
-| 调研、定位、证据核实 | GPT-6.1 Terra | xhigh | 显式 default |
+| 调研、定位、证据核实 | GPT-6.1 Terra | xhigh | Fast |
 | 复杂或拿不准的代码 | GPT-6.1 Sol | xhigh | Fast |
 | 简单、方案已经确定的代码 | GPT-6.1 Terra | xhigh | Fast |
 | 智囊团席位 A | GPT-6 Astra | high | 显式 default |
 | 智囊团席位 B | GPT-6.2 Astra | high | 显式 default |
 
-两个 Leader 方案可以分别使用。每项任务指定一位最终负责的 Leader，避免双重指挥。Fast 控制服务速度档位，思考深度单独设置。详见[模型路由](docs/02-model-routing.md)及[配置档案](templates/profiles.json)。这些搭配来自实践选择，效果需要用任务结果衡量。
+选型参考 [AI 十项全能排行榜（作者自定义权重）](https://octathlon.wendystars.com/decathlon/leaderboard/?w=15.5,30,10,0,10,30,0,0,10,30)：数学推理 15.5、性能优化 30、算法对抗 10、空间推理 0、几何建模 10、交互应用 30、游戏开发 0、物理模拟 0、视觉渲染 10、系统架构 30。在这组权重下，GPT-6.2 Astra 第一，GPT-6 Astra 也在前列，因此作者选择它们担任智囊团。Terra 在该榜单中的分数不高，但作者实测认为它快且便宜，适合调研和思路已定的代码。
+
+两个 Leader 方案可以分别使用。每项任务指定一位最终负责的 Leader，避免双重指挥。Fast 控制服务速度档位，思考深度单独设置。详见[模型路由](docs/02-model-routing.md)及[配置档案](templates/profiles.json)。
 
 ## 四、一次任务怎么走完
 
@@ -92,7 +94,7 @@ flowchart TD
 
 遇到跨模块设计、复杂故障、证据矛盾、取舍代价高，或用户点名时，Leader 召集 GPT-6 Astra high 与 GPT-6.2 Astra high。Worker 准备同一版本的事实包，逐字附上用户原话；两位架构师先独立分析，再互看结论。
 
-Leader 提炼共同判断，用分歧补盲区。需要补证时交 Worker，双方收到相同更新。总共最多两轮，剩余分歧由 Leader 做技术决定；涉及目标和关键业务取舍时交用户。架构师只读材料，执行工作回到 Worker。使用[智囊团模板](templates/advisory.md)和[事实包模板](templates/fact-pack.md)。
+Leader 提炼共同判断，用分歧补盲区。需要补证时交 Worker，双方收到相同更新。总共最多两轮，剩余分歧由 Leader 做技术决定；涉及目标和关键业务取舍时交用户。智囊团**只审不干活：只出审查意见，执行回到 Worker**；启动方式沿用运行环境。使用[智囊团模板](templates/advisory.md)和[事实包模板](templates/fact-pack.md)。
 
 ## 六、原话直连：借用残差连接的画面
 
@@ -132,15 +134,13 @@ python ./scripts/check_repo.py
 | 残差类比与信息损失 | [原话直连](docs/04-intent-shortcut.md) |
 | CLI、信任、更新与 Windows | [实操配置](docs/05-operations.md) |
 | 常见故障与处理方法 | [踩坑经验](docs/06-pitfalls.md) |
-| 公开依据及待核实事项 | [来源](docs/07-sources.md) |
-| 审核后的 GitHub 命令 | [发布说明](docs/08-publication.md) |
-| 本次检查与未覆盖范围 | [验证记录](docs/09-validation.md) |
+| 选型参考与公开依据 | [来源](docs/07-sources.md) |
 | 派活、审查、事实包、交付 | [task](templates/task.md) · [advisory](templates/advisory.md) · [fact-pack](templates/fact-pack.md) · [receipt](templates/receipt.md) |
 | AI 配图提示词与来源 | [图片说明](assets/README.md) |
 
 ## English summary
 
-Intent Relay is a practical playbook for AI engineering collaboration. A Leader preserves the goal, delegates execution through Herdr, and accepts verifiable receipts from Workers. An optional two-model advisory team reviews the same evidence independently before comparing findings. Every handoff carries the user's original words verbatim alongside the Leader's interpretation. The repository includes Chinese documentation, reusable prompts, explicit model profiles, validation utilities, and AI-generated illustrations.
+This playbook describes a practical approach to AI engineering collaboration. A Leader preserves the goal, delegates execution through Herdr, and accepts verifiable receipts from Workers. An optional two-model advisory team reviews the same evidence independently before comparing findings. Advisors provide review findings, and execution stays with Workers. Every handoff carries the user's original words verbatim alongside the Leader's interpretation. The repository includes Chinese documentation, reusable prompts, explicit model profiles, validation utilities, and AI-generated illustrations.
 
 ## 许可
 

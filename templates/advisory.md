@@ -18,7 +18,7 @@
 
 - 席位 A：GPT-6 Astra，high，显式 default。
 - 席位 B：GPT-6.2 Astra，high，显式 default。
-- 双方只读；实施和补证交 Worker；禁止继续派生 Agent。
+- 双方只审不干活：只出审查意见，实施和补证交 Worker；启动方式沿用运行环境；禁止继续派生 Agent。
 - 先独立提交分析，再阅读对方结论并交叉比较。
 
 ## 本轮问题与预算

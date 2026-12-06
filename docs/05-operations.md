@@ -13,7 +13,7 @@ claude --version
 agy --help
 ```
 
-这些是读者环境的检查命令。本仓库交付时核对了本机 PS7、Git、Codex 与 hc 帮助；没有替读者启动 Worker 或修改任何 CLI 全局配置。版本范围见[验证记录](09-validation.md)。
+在自己的运行环境中执行这些命令，记录当前版本、帮助和可用模板，作为后续启动配置的依据。
 
 Herdr Core 使用 `hc`。旧版 `herdr` 的 pane 命令不能直接混用。Core 模板目录、shell 配置及任务送达语义以[上游 README](https://github.com/herdrdev/herdr-core)、[模板文档](https://github.com/herdrdev/herdr-core/blob/master/docs/templates.md)和本机帮助为准。
 
@@ -78,7 +78,7 @@ pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile complex-code -Preview
 pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile simple-code
 ```
 
-脚本读取[角色档案](../templates/profiles.json)，生成型号、深度和速度参数。权限沿用运行环境的授权设置；本脚本不安装额外命令审查器，不创建命令拦截 hook。任务范围与“只读审查”职责在任务书和运行权限中保持一致。
+脚本读取[角色档案](../templates/profiles.json)，生成型号、深度和速度参数。启动权限沿用运行环境的授权设置。智囊团只审不干活：只出审查意见，执行回到 Worker；任务书明确这项职责。日常执行直接推进，不增加额外命令审查器或拦截 hook。
 
 可信且已授权的日常执行直接推进，减少逐条命令确认。花钱、对外发言、删除等不可逆动作在具体结果可审核后交用户确认；这个边界写进任务书，由 Leader 处理业务决定。
 
