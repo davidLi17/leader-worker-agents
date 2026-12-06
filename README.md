@@ -1,4 +1,4 @@
-# AI 研发协作实践与开源工具
+# Leader-Worker Agents · AI 研发协作实践与开源工具
 
 ![把原始目标传给每一位协作者](assets/01-cover.png)
 

@@ -11,12 +11,12 @@
 
 ## 制作与复查
 
-生成方式：内置 imagegen。公开副本移除了含标识字段的 PNG 溯源元数据，像素保持不变。图片复查覆盖文字、角色数量、连线含义、可读性、商标、隐私与 PNG 结构。下方提示词保留生成时的原始文案。
+生成方式：内置 imagegen。公开副本移除了含标识字段的 PNG 溯源元数据，像素保持不变。图片复查覆盖文字、角色数量、连线含义、可读性、商标、隐私与 PNG 结构。下方提示词保留各图当前版本生成时的文案。
 
 ## 01-cover.png
 
 ```text
-Create a polished editorial illustration for a Chinese open-source AI engineering collaboration playbook. Consistent visual family: warm ivory paper background, midnight navy outlines, teal and coral accents, subtle fine grain, modern friendly isometric objects, balanced ample space, crisp professional composition, landscape 16:9. No logos, no company marks, no watermarks, no realistic people, no personal data. Use ONLY the exact short English labels requested, spell accurately, no extra text. All information must be visually readable at README width. Cover illustration. A human goal represented by a bright coral compass card on the left, a calm leader's control desk center, a teal terminal dispatch bridge, three focused worker workshops to the right, and two small advisory observatories above. A continuous thin coral ribbon carries the original goal through the entire composition untouched; separate teal ribbons carry plans and results. Appealing architectural metaphor with depth. Title at top left exactly 'INTENT RELAY', subtitle exactly 'AI Engineering Collaboration'. Small labels exactly 'GOAL', 'LEADER', 'WORKERS'. No arrows returning final decisions to advisors.
+Use case: illustration-story. Asset type: wide GitHub README cover for an open-source AI engineering collaboration playbook. Create a polished warm editorial illustration with an ivory paper background, midnight navy outlines, teal and coral accents, subtle fine grain, friendly detailed architectural forms and crisp professional composition, landscape 16:9. Show a coral goal compass card on the left, a calm leader control desk in the center-left, a teal terminal dispatch bridge in the center, three focused worker workshops to the right, and exactly two advisory observatories above. Continuous coral ribbons carry the original goal to the workers and advisors; separate teal bridges convey plans and receipts. Maintain a coherent visual family with warm architectural educational illustrations. Reserve a clear spacious title area at upper left. Exact title, large and fully legible: 'LEADER-WORKER AGENTS'. Break into two lines after 'LEADER-WORKER' if needed. Exact subtitle: 'AI Engineering Collaboration'. Small labels only: 'GOAL', 'LEADER', 'HERDR', 'WORKERS', 'ADVISORS'. All typography must be correctly spelled and fit inside the composition. No logos, no company marks, no watermarks, no real people, no personal data, no extra titles or text. A calm, capable collaborative world, ready for a technical README.
 ```
 
 ## 02-architecture.png
