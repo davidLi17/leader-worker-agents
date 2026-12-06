@@ -1,28 +1,28 @@
 # AI 配图与提示词
 
-四张 PNG 均使用内置 imagegen 工具生成。原始提示词如下；图片没有使用商标 logo。各图为概念插画，精确角色与流程见 README 中的 Mermaid 图。
+四张 PNG 均使用内置 imagegen 生成，图中文字也由 imagegen 直接绘制。封面和架构图在对应角色牌子上标明具体模型。图片没有使用商标 logo；精确角色与流程见 README 中的 Mermaid 图。
 
 | 文件 | 用途 |
 | --- | --- |
-| [01-cover.png](01-cover.png) | 封面：用户目标、Leader、调度与 Worker |
-| [02-architecture.png](02-architecture.png) | 架构：任务、回执和原话传递 |
+| [01-cover.png](01-cover.png) | 封面：各角色及对应模型 |
+| [02-architecture.png](02-architecture.png) | 架构：模型分工、任务、回执和原话传递 |
 | [03-cross-review.png](03-cross-review.png) | 智囊团：同包独立审查与交叉比较 |
 | [04-intent-shortcut.png](04-intent-shortcut.png) | 残差类比：原文直达，解释独立保存 |
 
 ## 制作与复查
 
-生成方式：内置 imagegen。公开副本移除了含标识字段的 PNG 溯源元数据，像素保持不变。图片复查覆盖文字、角色数量、连线含义、可读性、商标、隐私与 PNG 结构。下方提示词保留各图当前版本生成时的文案。
+生成方式：内置 imagegen。公开副本仅移除含标识字段的 PNG 溯源元数据，画面像素保持不变。图片复查覆盖型号拼写、角色数量、连线含义、可读性、商标、隐私与 PNG 结构。下方提示词保留各图当前版本生成时的文案。
 
 ## 01-cover.png
 
 ```text
-Use case: illustration-story. Asset type: wide GitHub README cover for an open-source AI engineering collaboration playbook. Create a polished warm editorial illustration with an ivory paper background, midnight navy outlines, teal and coral accents, subtle fine grain, friendly detailed architectural forms and crisp professional composition, landscape 16:9. Show a coral goal compass card on the left, a calm leader control desk in the center-left, a teal terminal dispatch bridge in the center, three focused worker workshops to the right, and exactly two advisory observatories above. Continuous coral ribbons carry the original goal to the workers and advisors; separate teal bridges convey plans and receipts. Maintain a coherent visual family with warm architectural educational illustrations. Reserve a clear spacious title area at upper left. Exact title, large and fully legible: 'LEADER-WORKER AGENTS'. Break into two lines after 'LEADER-WORKER' if needed. Exact subtitle: 'AI Engineering Collaboration'. Small labels only: 'GOAL', 'LEADER', 'HERDR', 'WORKERS', 'ADVISORS'. All typography must be correctly spelled and fit inside the composition. No logos, no company marks, no watermarks, no real people, no personal data, no extra titles or text. A calm, capable collaborative world, ready for a technical README.
+Edit this cover illustration to add the specific models on each role's signboard. Preserve its existing warm illustrated architectural style, ivory paper grain, dark navy outlines, teal and coral palette, friendly robots, mountain village, and composition: GOAL compass at left, LEADER pavilion center-left, HERDR hub at center, three WORKERS workshops at right, two ADVISORS observatories above. Preserve the coral goal ribbons and teal task/receipt bridges. Preserve the exact large cover title 'LEADER-WORKER AGENTS' and subtitle 'AI Engineering Collaboration'. Enlarge and naturally redesign the leader, worker and advisor nameplates as necessary to hold their full model lists; maintain generous spacing and visible buildings. Generate the final image including all English lettering directly in the artwork. Use spacious integrated cream signboards and readable professionally typeset lettering. Exact role labels and model names: LEADER with two lines 'Gemini 4 Neon (Antigravity)' and 'Claude Opus 5.5 (Claude Code)'; WORKERS with two lines 'GPT-6.1 Sol' and 'GPT-6.1 Terra'; ADVISORS with two lines 'GPT-6 Astra' and 'GPT-6.2 Astra'; routing hub labeled exactly 'HERDR'. Render every model name exactly as given, keeping the hyphens, decimal points, parentheses and spaces. All words in the image must be English. Let the larger signboards fit naturally into the illustration and keep the scene readable at README width. No logos or watermarks. Keep the compass labeled 'GOAL'. Final landscape 16:9 image, including the finished text; do not leave blank signs.
 ```
 
 ## 02-architecture.png
 
 ```text
-Create a polished editorial illustration for a Chinese open-source AI engineering collaboration playbook. Consistent visual family: warm ivory paper background, midnight navy outlines, teal and coral accents, subtle fine grain, modern friendly isometric objects, balanced ample space, crisp professional composition, landscape 16:9. No logos, no company marks, no watermarks, no realistic people, no personal data. Use ONLY the exact short English labels requested, spell accurately, no extra text. All information must be visually readable at README width. Conceptual architecture illustration. Arrange five clearly separated zones: at the top a human goal compass marked 'USER'; center left a single control desk marked 'LEADER'; center a terminal routing hub marked 'HERDR'; lower right three workshop modules together marked 'WORKERS'; upper right exactly two observatories together marked 'ADVISORS'. Solid teal task lines go leader to Herdr to workers, return receipt lines go workers through Herdr to leader. Dashed coral advisory lines link leader and advisors through the routing hub, making advisors optional and read only. A coral original-intent ribbon reaches both workers and advisors unchanged. Keep connections clean, avoid crossing clutter.
+Edit this architecture illustration to identify the specific model choices on the corresponding role plaques. Preserve the existing warm ivory paper background, crisp navy outlines, teal and coral palette, clean isometric illustration and five-zone layout: USER compass at top center-left, LEADER desk at left, HERDR terminal hub at center, exactly two ADVISORS observatories upper-right, and three WORKERS workshops lower-right. Preserve solid teal task and receipt routes between leader, hub and workers, dashed advisory paths and the coral original-goal branches reaching advisors and workers. Expand the three relevant plaques cleanly so model lists are fully readable, with enough whitespace, leaving the objects and arrows visible. Generate the final image including all English lettering directly in the artwork. Use spacious integrated cream signboards and readable professionally typeset lettering. Exact role labels and model names: LEADER with two lines 'Gemini 4 Neon (Antigravity)' and 'Claude Opus 5.5 (Claude Code)'; WORKERS with two lines 'GPT-6.1 Sol' and 'GPT-6.1 Terra'; ADVISORS with two lines 'GPT-6 Astra' and 'GPT-6.2 Astra'; routing hub labeled exactly 'HERDR'. Render every model name exactly as given, keeping the hyphens, decimal points, parentheses and spaces. All words in the image must be English. Let the larger signboards fit naturally into the illustration and keep the scene readable at README width. No logos or watermarks. Keep the compass labeled 'USER'. Final landscape 16:9 image, including the finished text; do not leave blank signs.
 ```
 
 ## 03-cross-review.png
