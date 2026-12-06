@@ -1,0 +1,7 @@
+{
+  "research": {"model": "gpt-6.1-terra", "effort": "xhigh", "tier": "default", "role": "read-only research"},
+  "complex-code": {"model": "gpt-6.1-sol", "effort": "xhigh", "tier": "fast", "role": "authorized implementation"},
+  "simple-code": {"model": "gpt-6.1-terra", "effort": "xhigh", "tier": "fast", "role": "authorized implementation"},
+  "advisor-a": {"model": "gpt-6-astra", "effort": "high", "tier": "default", "role": "read-only review"},
+  "advisor-b": {"model": "gpt-6.2-astra", "effort": "high", "tier": "default", "role": "read-only review"}
+}

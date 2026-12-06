@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.local.*
+.claude/
+.codex/
+.gemini/
+node_modules/
+__pycache__/
+*.pyc
+tmp/
+output/
+evidence-private/
+*.zip
+.DS_Store
+Thumbs.db
