@@ -26,6 +26,8 @@
 3. 极端疑难问题，咨询 Fable XHigh。
 4. 持续、多轮的高难度决策，Fable 直接接管 Leader。
 
+没有 Claude 时，常驻 Leader 和首席技术顾问都可以选 Gemini 4 Neon（Antigravity）或 GPT-6.3 Astra（Codex）。建议两个角色用不同的模型，保留两种视角。上面四条原则照用，Leader 接替 Opus，顾问接替 Fable。Leader 用 High，顾问通常用 High，极端疑难问题用 XHigh。Gemini 4 Neon 的 High 档模型标识是 `gemini-4-neon-high`。
+
 Herdr 提供独立终端、任务传递、状态与恢复入口。程序报告的状态需结合成品验证。
 
 ## 传递什么，保存在哪里

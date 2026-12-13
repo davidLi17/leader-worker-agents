@@ -67,6 +67,15 @@ Herdr 启动与保留终端、传递任务与状态，提供派发回执和可�
 
 选型参考 [AI 十项全能排行榜（作者自定义权重）](https://octathlon.wendystars.com/decathlon/leaderboard/?w=15.5,30,10,0,10,30,0,0,10,30)：数学推理 15.5、性能优化 30、算法对抗 10、空间推理 0、几何建模 10、交互应用 30、游戏开发 0、物理模拟 0、视觉渲染 10、系统架构 30。这次由 GPT-6.3 Astra 接替 GPT-6.2 Astra，与 GPT-6 Astra 分别出方案。
 
+### 没有 Claude 时怎么配
+
+| 常驻 Leader（High） | 首席技术顾问（High，极端疑难用 XHigh） |
+| --- | --- |
+| GPT-6.3 Astra（Codex） | Gemini 4 Neon（Antigravity） |
+| Gemini 4 Neon（Antigravity） | GPT-6.3 Astra（Codex） |
+
+建议 Leader 和顾问选不同的模型，保留两种视角。Gemini 4 Neon 的 High 档模型标识是 `gemini-4-neon-high`。第五节的四条原则照用，表中的 Leader 接替 Opus，顾问接替 Fable。
+
 ## 四、一次任务怎么走完
 
 | 活有多大 | 怎么走 |
@@ -156,7 +165,7 @@ python ./scripts/check_repo.py
 
 ## English summary
 
-The OWNER has the final say. Claude Opus 5.5 (High) leads day to day and delegates through Herdr. Each handoff keeps the user's exact words separate from the Leader's interpretation. Opus consults Claude Fable 5.2 privately on major decisions (High) or exceptionally hard problems (XHigh). Fable takes over as Leader for sustained, difficult decisions across multiple rounds.
+The OWNER has the final say. Claude Opus 5.5 (High) leads day to day and delegates through Herdr. Each handoff keeps the user's exact words separate from the Leader's interpretation. Opus consults Claude Fable 5.2 privately on major decisions (High) or exceptionally hard problems (XHigh). Fable takes over as Leader for sustained, difficult decisions across multiple rounds. If Claude is unavailable, either Gemini 4 Neon (Antigravity) or GPT-6.3 Astra (Codex) can serve as Leader or chief technical advisor, ideally with a different model in each role.
 
 For small fixes, a developer (GPT-6.3 Astra, High) implements and checks the change. For medium tasks, a researcher (GPT-6.1 Terra, XHigh) first finds the cause so the Leader can choose a fix. For large tasks, two architects (GPT-6.3 Astra and GPT-6 Astra, both High) independently propose designs from the same evidence. The Leader compares them and consults Fable on major disagreements. Three developers can work in parallel. Only large tasks and high-risk deployments such as Persona get a dedicated tester (GPT-6.3 Astra, Medium) to walk through the key actions before delivery.
 

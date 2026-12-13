@@ -22,6 +22,8 @@ Fable 的参与程度取决于决策难度。
 3. 极端疑难问题，咨询 Fable XHigh。
 4. 持续、多轮的高难度决策，Fable 直接接管 Leader。
 
+没有 Claude 时，常驻 Leader 和首席技术顾问都可以选 Gemini 4 Neon（Antigravity）或 GPT-6.3 Astra（Codex）。建议两个角色用不同的模型，例如让 GPT-6.3 Astra 带队，Gemini 4 Neon 当顾问，也可以互换。Leader 用 High，顾问通常用 High，极端疑难问题用 XHigh。Gemini 4 Neon 的 High 档模型标识是 `gemini-4-neon-high`。上面四条原则照用，Leader 接替 Opus，顾问接替 Fable。
+
 ## 选型依据：实测与自定义权重评测
 
 作者参考 [AI 十项全能排行榜](https://octathlon.wendystars.com/decathlon/leaderboard/?w=15.5,30,10,0,10,30,0,0,10,30)，按研发中各项能力的重要程度设置以下权重：
