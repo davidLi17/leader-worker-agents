@@ -1,34 +1,34 @@
 # AI 配图与提示词
 
-四张 PNG 均使用内置 imagegen 生成，图中文字也由 imagegen 直接绘制。封面和架构图在对应角色牌子上标明具体模型。图片没有使用商标 logo；精确角色与流程见 README 中的 Mermaid 图。
+前 3 张图用 Codex 内置 imagegen 在各自的上一版原图（提交 `a7fba08`）上编辑。04 沿用原图和原提示词。
 
 | 文件 | 用途 |
 | --- | --- |
-| [01-cover.png](01-cover.png) | 封面：各角色及对应模型 |
-| [02-architecture.png](02-architecture.png) | 架构：模型分工、任务、回执和原话传递 |
-| [03-cross-review.png](03-cross-review.png) | 智囊团：同包独立审查与交叉比较 |
-| [04-intent-shortcut.png](04-intent-shortcut.png) | 残差类比：原文直达，解释独立保存 |
+| [01-cover.png](01-cover.png) | 用户、常驻 Leader、技术顾问和五位 Worker |
+| [02-architecture.png](02-architecture.png) | Herdr 传递任务与回执，用户原话随任务送达 |
+| [03-cross-review.png](03-cross-review.png) | 两位架构师分别出方案，Leader 比较并按需咨询顾问 |
+| [04-intent-shortcut.png](04-intent-shortcut.png) | 原话和解释分开保存 |
 
 ## 制作与复查
 
-生成方式：内置 imagegen。公开副本仅移除含标识字段的 PNG 溯源元数据，画面像素保持不变。图片复查覆盖型号拼写、角色数量、连线含义、可读性、商标、隐私与 PNG 结构。下方提示词保留各图当前版本生成时的文案。
+画面和牌子上的英文都由 imagegen 直接绘制。公开副本移除了含标识字段的 PNG 溯源元数据，保留原始像素。下方是各图实际使用的提示词。
 
 ## 01-cover.png
 
 ```text
-Edit this cover illustration to add the specific models on each role's signboard. Preserve its existing warm illustrated architectural style, ivory paper grain, dark navy outlines, teal and coral palette, friendly robots, mountain village, and composition: GOAL compass at left, LEADER pavilion center-left, HERDR hub at center, three WORKERS workshops at right, two ADVISORS observatories above. Preserve the coral goal ribbons and teal task/receipt bridges. Preserve the exact large cover title 'LEADER-WORKER AGENTS' and subtitle 'AI Engineering Collaboration'. Enlarge and naturally redesign the leader, worker and advisor nameplates as necessary to hold their full model lists; maintain generous spacing and visible buildings. Generate the final image including all English lettering directly in the artwork. Use spacious integrated cream signboards and readable professionally typeset lettering. Exact role labels and model names: LEADER with two lines 'Gemini 4 Neon (Antigravity)' and 'Claude Opus 5.5 (Claude Code)'; WORKERS with two lines 'GPT-6.1 Sol' and 'GPT-6.1 Terra'; ADVISORS with two lines 'GPT-6 Astra' and 'GPT-6.2 Astra'; routing hub labeled exactly 'HERDR'. Render every model name exactly as given, keeping the hyphens, decimal points, parentheses and spaces. All words in the image must be English. Let the larger signboards fit naturally into the illustration and keep the scene readable at README width. No logos or watermarks. Keep the compass labeled 'GOAL'. Final landscape 16:9 image, including the finished text; do not leave blank signs.
+Edit this existing illustrated cover in place. Preserve the 16:9 mountain village, warm ivory grain, navy serif type, teal bridges, coral ribbons, domed pavilions, waterfall, robots, and the large title "LEADER-WORKER AGENTS". Replace the italic subtitle with sky. Update the signs as follows, erasing all old role and model text. Left compass reads "OWNER". Center-left pavilion sign has "LEADER" above "Claude Opus 5.5". Place a separate smaller matching consultation plaque above and to the left of this pavilion, in the free space under the title: "ADVISOR" above "Claude Fable 5.2". Central hub stays "HERDR". The two observatories share one sign reading "ARCHITECTS" then "GPT-6.3 Astra" then "GPT-6 Astra" on three lines. Widen the right-hand tower just enough for three individual ivory plaques, one per workshop. Top: "DEVELOPER" over "GPT-6.3 Astra". Middle: "RESEARCHER" over "GPT-6.1 Terra". Bottom: "TESTER" over "GPT-6.3 Astra". Keep the workshop robots visible. Render all lettering directly, large and sharp, with the exact capitalization, decimals, hyphens and spaces given. Only these signs and title. No explanatory small print, no logos or watermark.
 ```
 
 ## 02-architecture.png
 
 ```text
-Edit this architecture illustration to identify the specific model choices on the corresponding role plaques. Preserve the existing warm ivory paper background, crisp navy outlines, teal and coral palette, clean isometric illustration and five-zone layout: USER compass at top center-left, LEADER desk at left, HERDR terminal hub at center, exactly two ADVISORS observatories upper-right, and three WORKERS workshops lower-right. Preserve solid teal task and receipt routes between leader, hub and workers, dashed advisory paths and the coral original-goal branches reaching advisors and workers. Expand the three relevant plaques cleanly so model lists are fully readable, with enough whitespace, leaving the objects and arrows visible. Generate the final image including all English lettering directly in the artwork. Use spacious integrated cream signboards and readable professionally typeset lettering. Exact role labels and model names: LEADER with two lines 'Gemini 4 Neon (Antigravity)' and 'Claude Opus 5.5 (Claude Code)'; WORKERS with two lines 'GPT-6.1 Sol' and 'GPT-6.1 Terra'; ADVISORS with two lines 'GPT-6 Astra' and 'GPT-6.2 Astra'; routing hub labeled exactly 'HERDR'. Render every model name exactly as given, keeping the hyphens, decimal points, parentheses and spaces. All words in the image must be English. Let the larger signboards fit naturally into the illustration and keep the scene readable at README width. No logos or watermarks. Keep the compass labeled 'USER'. Final landscape 16:9 image, including the finished text; do not leave blank signs.
+Edit the supplied 16:9 architecture diagram in place. Keep its ivory paper grain, navy outlines, teal and coral colors, isometric objects, original composition, solid teal outbound and return arrows and branching coral ribbon. Replace all role and model lettering with clear, bold, correctly spelled text. The compass reads "OWNER". The left desk plaque reads "LEADER" over "Claude Opus 5.5". In the empty top left, add one separate cream plaque with a small consultation speech bubble and a dashed link to the left desk. It reads "ADVISOR" over "Claude Fable 5.2". Center terminal remains "HERDR". The two upper right observatories share one three-line plaque: "ARCHITECTS", "GPT-6.3 Astra", "GPT-6 Astra". Expand the three bottom right workshops horizontally and give each its own cream two-line plaque, aligned side by side, one beneath each workshop. From left to right: "DEVELOPER" above "GPT-6.3 Astra", "RESEARCHER" above "GPT-6.1 Terra", "TESTER" above "GPT-6.3 Astra". Give all letters space, render the exact case, punctuation, decimals and hyphens. No other words or numbers, no explanatory small print, no logos or watermark.
 ```
 
 ## 03-cross-review.png
 
 ```text
-Create a polished editorial illustration for a Chinese open-source AI engineering collaboration playbook. Consistent visual family: warm ivory paper background, midnight navy outlines, teal and coral accents, subtle fine grain, modern friendly isometric objects, balanced ample space, crisp professional composition, landscape 16:9. No logos, no company marks, no watermarks, no realistic people, no personal data. Use ONLY the exact short English labels requested, spell accurately, no extra text. All information must be visually readable at README width. Two independent expert stations side by side reviewing exactly the same central evidence packet, then comparing findings and returning a short decision memo to a leader desk below. Left expert uses teal, right expert uses coral. Each first receives its own identical copy of one packet, represented by matching sheets with identical small diagrams, then dotted comparison lines join their findings. A circular thin visual path implies at most two review cycles. Large title exactly 'CROSS REVIEW'. Short labels exactly 'SAME EVIDENCE', 'INDEPENDENT', 'COMPARE', 'LEADER DECIDES'. Advisors have pens and magnifiers, no tools that implement changes. No exact model names.
+Edit this 16:9 illustration in place. Preserve the warm ivory paper texture, navy lettering, teal and coral desks, three people, plants, matching evidence sheets, magnifiers, central arrows and decision memo. Change the large title to "ARCHITECTS". Replace the left desk nameplate text with "GPT-6.3 Astra" and the right desk nameplate text with "GPT-6 Astra". Keep the large central labels "SAME EVIDENCE" and "COMPARE". Expand the bottom desk sign to read "LEADER" above "Claude Opus 5.5". Replace the outer dashed loop on the lower right with a short dashed consultation link from the leader desk to a separate cream speech bubble at lower right reading "ADVISOR" above "Claude Fable 5.2". The advisor is separate from the two architects. Make every label bold, legible and spelled exactly as specified, including capitalization, hyphens, spaces and decimal points. No other text, no small print, logos or watermarks.
 ```
 
 ## 04-intent-shortcut.png

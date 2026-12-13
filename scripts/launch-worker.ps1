@@ -2,21 +2,25 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('research', 'complex-code', 'simple-code', 'advisor-a', 'advisor-b')]
     [string]$Profile,
     [string]$TaskFile,
+    [switch]$Fast,
     [switch]$Preview
 )
 
 $ErrorActionPreference = 'Stop'
 $profileFile = Join-Path $PSScriptRoot '../templates/profiles.json'
 $profiles = Get-Content -LiteralPath $profileFile -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+if (-not $profiles.Contains($Profile)) {
+    throw "Unknown profile '$Profile'. Choose from $($profiles.Keys -join ', ')."
+}
 $selected = $profiles[$Profile]
+$tier = if ($Fast) { 'fast' } else { $selected.tier }
 $launchArgs = @(
     '--strict-config',
     '--model', $selected.model,
     '-c', ('model_reasoning_effort="{0}"' -f $selected.effort),
-    '-c', ('service_tier="{0}"' -f $selected.tier)
+    '-c', ('service_tier="{0}"' -f $tier)
 )
 
 if ($TaskFile) {

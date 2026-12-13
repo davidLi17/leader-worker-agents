@@ -1,7 +1,7 @@
 {
-  "research": {"model": "gpt-6.1-terra", "effort": "xhigh", "tier": "fast", "role": "research and evidence gathering"},
-  "complex-code": {"model": "gpt-6.1-sol", "effort": "xhigh", "tier": "fast", "role": "authorized implementation"},
-  "simple-code": {"model": "gpt-6.1-terra", "effort": "xhigh", "tier": "fast", "role": "authorized implementation"},
-  "advisor-a": {"model": "gpt-6-astra", "effort": "high", "tier": "default", "role": "advisory review; execution stays with workers"},
-  "advisor-b": {"model": "gpt-6.2-astra", "effort": "high", "tier": "default", "role": "advisory review; execution stays with workers"}
+  "researcher": {"model": "gpt-6.1-terra", "effort": "xhigh", "tier": "default", "role": "research and evidence gathering"},
+  "developer": {"model": "gpt-6.3-astra", "effort": "high", "tier": "default", "role": "implementation and self-testing"},
+  "tester": {"model": "gpt-6.3-astra", "effort": "medium", "tier": "default", "role": "verify large changes and high-risk deployments"},
+  "architect-a": {"model": "gpt-6.3-astra", "effort": "high", "tier": "default", "role": "independent design A"},
+  "architect-b": {"model": "gpt-6-astra", "effort": "high", "tier": "default", "role": "independent design B"}
 }

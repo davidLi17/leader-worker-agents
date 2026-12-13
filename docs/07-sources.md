@@ -11,7 +11,6 @@
 | Herdr 模板 | [templates.md](https://github.com/herdrdev/herdr-core/blob/master/docs/templates.md) | 模板目录、行式 header、启动命令、sh 依赖、首条任务 |
 | Herdr 命令 | [commands.md](https://github.com/herdrdev/herdr-core/blob/master/docs/commands.md) | run、send、read、wait 等命令入口 |
 | Herdr 产品入口 | [官方网站](https://herdr.dev/) | App 与 Core 的产品入口 |
-| Antigravity 模型选择 | [官方模型文档](https://antigravity.google/docs/models/) | Gemini 4 Neon 名称及选择方式 |
 | Claude Code 更新 | [Advanced setup](https://code.claude.com/docs/en/setup#disable-auto-updates) | DISABLE_AUTOUPDATER 与 doctor 检查 |
 | Claude Code 工作区信任 | [Permissions](https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust) | 目录信任、后台启动与规则生效条件 |
 | Claude Code 设置 | [Settings](https://code.claude.com/docs/en/settings) | 个人配置与项目配置的作用域 |
@@ -23,10 +22,10 @@
 
 ## 来自实践的设计决定
 
-作者原话见[原始诉求](00-origin.md)。Leader-Worker 分工、具体模型分配、两轮智囊团、原话直连、Leader 代答和不可逆动作由用户确认，均来自作者的协作实践。
+[原始诉求节选](00-origin.md)记录了开源目标。用户定方向，Opus 常驻，Fable 按需咨询。两位架构师各出一版方案，Leader 比较后再派开发。调研、开发和测试按任务大小参与。
 
-作者结合实测与自定义权重榜单，选择 GPT-6.2 Astra 和 GPT-6 Astra 做智囊团，Terra xhigh + Fast 做调研和思路已定的代码，Sol xhigh + Fast 做复杂或不确定的实现。完整权重、选择理由和角色档位见[模型路由](02-model-routing.md)。
+本次由 GPT-6.3 Astra 接替 GPT-6.2 Astra，与 GPT-6 Astra 分别出方案。完整权重和角色档位见[模型与档位](02-model-routing.md)。
 
 ## 怎样复用这些材料
 
-先按模型路由和任务模板建立最小团队，再根据任务复杂度召集智囊团。执行中保留原话、明确任务范围，按实际用户目标验收。公开案例使用脱敏证据，工具参数参照当前版本的官方帮助。
+先按模型路由和任务模板建立最小团队，遇到大活再请两位架构师分别设计。执行中保留原话、明确任务范围，按实际用户目标验收。公开案例使用脱敏证据，工具参数参照当前版本的官方帮助。

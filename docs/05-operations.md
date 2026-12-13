@@ -10,7 +10,6 @@ hc templates
 codex --version
 codex --help
 claude --version
-agy --help
 ```
 
 在自己的运行环境中执行这些命令，记录当前版本、帮助和可用模板，作为后续启动配置的依据。
@@ -41,7 +40,7 @@ claude doctor
 
 检查 `claude doctor` 的自动更新状态。该变量控制后台更新，手动更新命令仍可使用。[Claude Code 官方设置说明](https://code.claude.com/docs/en/setup#disable-auto-updates)
 
-Codex、Antigravity 与其他 CLI 的安装渠道可能不同。使用包管理器固定版本，或使用该客户端当前官方支持的关闭开关；把具体设置和验证结果记录在内部启动清单。不要把 Claude 的变量照搬成所有 CLI 的通用变量。由调度服务启动时，还要检查服务进程是否继承新环境；安排重启前先确认既有任务的影响。
+Codex 与其他 CLI 的安装渠道可能不同。使用包管理器固定版本，或使用该客户端当前官方支持的关闭开关；把具体设置和验证结果记录在内部启动清单。不要把 Claude 的变量照搬成所有 CLI 的通用变量。由调度服务启动时，还要检查服务进程是否继承新环境；安排重启前先确认既有任务的影响。
 
 ## 三、派发前完成目录信任
 
@@ -72,15 +71,15 @@ shell = ["pwsh", "-NoLogo", "-NoProfile"]
 
 ```powershell
 # 只预览参数
-pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile complex-code -Preview
+pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile developer -Preview
 
 # 在已经授权且准备好的执行环境中启动交互 Worker
-pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile simple-code
+pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile developer
 ```
 
-脚本读取[角色档案](../templates/profiles.json)，生成型号、深度和速度参数。启动权限沿用运行环境的授权设置。智囊团只审不干活：只出审查意见，执行回到 Worker；任务书明确这项职责。日常执行直接推进，不增加额外命令审查器或拦截 hook。
+脚本读取[角色档案](../templates/profiles.json)，生成型号、强度和速度参数。默认用标准速度。只有用户坐在电脑前等结果，且没要求保持标准速度时，才开 Fast。此时可加 `-Fast`。启动权限沿用运行环境的授权设置。两位架构师各自出方案，开发负责实现和自测。
 
-可信且已授权的日常执行直接推进，减少逐条命令确认。花钱、对外发言、删除等不可逆动作在具体结果可审核后交用户确认；这个边界写进任务书，由 Leader 处理业务决定。
+日常执行按授权直接推进。花钱、对外发言、删除等操作先交用户确认。
 
 ## 六、通过 hc 派发
 
@@ -88,21 +87,21 @@ pwsh -NoProfile -File ./scripts/launch-worker.ps1 -Profile simple-code
 
 ```text
 ---
-description: Complex implementation; explicit model, effort and tier.
-command: codex --strict-config --model gpt-6.1-sol -c model_reasoning_effort="xhigh" -c service_tier="fast"
+description: Implementation and self-testing.
+command: codex --strict-config --model gpt-6.3-astra -c model_reasoning_effort="high" -c service_tier="default"
 ---
 你是执行 Worker。按任务范围实现并验证，保留原始证据。
 禁止继续启动子 Agent。用户原话与 Leader 理解分别读取。
 歧义在已授权范围内兼容覆盖；需要决定时向 Leader 报告。
 ```
 
-保存为 `complex-code.md`。模板 header 是 Herdr 的行式格式，按上游要求填写，命令值无需再整体套引号。模板正文承载长期角色约定，当次任务附在启动参数中。
+保存为 `developer.md`。模板 header 是 Herdr 的行式格式，按上游要求填写，命令值无需再整体套引号。模板正文承载长期角色约定，当次任务附在启动参数中。
 
 ```powershell
 $workspace = (Get-Location).Path
 $taskText = Get-Content -LiteralPath ./templates/task.md -Raw -Encoding utf8
 # 先把模板中的占位内容填成当次任务，再执行
-hc run --bg --name implementation --cwd $workspace complex-code $taskText
+hc run --bg --name implementation --cwd $workspace developer $taskText
 ```
 
 核对返回值中首条任务是否送达。如果未送达，先查看启动现场，解除登录或信任提示，再向同一 Worker 补发。已经开始的 Worker 继续复用，返工也回到同一会话。[hc 命令参考](https://github.com/herdrdev/herdr-core/blob/master/docs/commands.md)

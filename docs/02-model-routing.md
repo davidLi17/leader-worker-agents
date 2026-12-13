@@ -2,17 +2,25 @@
 
 ## 先按工作性质选模型
 
-这套模型分工是作者结合实测与评测作出的判断。复杂方案交给擅长深度分析的模型，调研和思路已定的代码交给速度快、成本低的模型，Leader 负责按这套分工派活。
+| 角色 | 模型 | 思考强度 |
+| --- | --- | --- |
+| 最终决策者 | 用户 | — |
+| 常驻 Leader | Claude Opus 5.5 | High |
+| 首席技术顾问 | Claude Fable 5.2 | High / XHigh，按需咨询 |
+| 架构师 A | GPT-6.3 Astra | High |
+| 架构师 B | GPT-6 Astra | High |
+| 开发工程师 | GPT-6.3 Astra | High |
+| 调研工程师 | GPT-6.1 Terra | XHigh |
+| 测试工程师 | GPT-6.3 Astra | Medium |
 
-| 任务类型 | 指定模型 | 深度 | 速度 | 工作职责与升级条件 |
-| --- | --- | --- | --- | --- |
-| 调研、定位、证据核实 | GPT-6.1 Terra | xhigh | Fast | 整理事实与证据；需要写入时交实现任务 |
-| 复杂或存在不确定性的代码 | GPT-6.1 Sol | xhigh | Fast | 按任务授权写入和验证 |
-| 简单、实现路线明确的代码 | GPT-6.1 Terra | xhigh | Fast | 出现架构疑问、隐藏状态或持续失败时升级给 Sol |
-| 智囊团 A | GPT-6 Astra | high | default，显式指定 | 只审不干活：只出审查意见，执行回到 Worker |
-| 智囊团 B | GPT-6.2 Astra | high | default，显式指定 | 只审不干活；与 A 使用同一事实包，执行回到 Worker |
+小活直接交开发自测。中等活先让调研查清原因，Leader 定方案，开发再做。大活先调研，两位架构师各出一版，Leader 比较。分歧大时请 Fable 给建议。定案后可让三位开发并行。只有大活和 Persona 部署这类高风险任务，才派测试工程师在交付前打开实际页面，点一遍关键功能。
 
-Leader 可使用 Antigravity 的 Gemini 4 Neon 或 Claude Code 的 Claude Opus 5.5。Leader 的深度和速度沿用用户当前明确设置并写入任务回执，避免派发时意外改变。Antigravity 官方资料中可以核对模型选择方式；本方案的角色划分由实践决定。[Antigravity 模型文档](https://antigravity.google/docs/models/)
+Fable 的参与程度取决于决策难度。
+
+1. 日常任务，Opus 独立管理。
+2. 重大决策，Opus 单独咨询 Fable High。
+3. 极端疑难问题，咨询 Fable XHigh。
+4. 持续、多轮的高难度决策，Fable 直接接管 Leader。
 
 ## 选型依据：实测与自定义权重评测
 
@@ -31,23 +39,21 @@ Leader 可使用 Antigravity 的 Gemini 4 Neon 或 Claude Code 的 Claude Opus 5
 | 视觉渲染 | 10 |
 | 系统架构 | 30 |
 
-这组权重侧重性能优化、交互应用和系统架构。在该权重下，GPT-6.2 Astra 排名第一，GPT-6 Astra 也在前列，作者据此选择它们组成智囊团，负责方案推演、边界分析与交叉审查。
+这组权重侧重性能优化、交互应用和系统架构。本次调整由 GPT-6.3 Astra 接替 GPT-6.2 Astra，与 GPT-6 Astra 分别设计方案。调研由 GPT-6.1 Terra 负责。开发和测试都用 GPT-6.3 Astra，思考强度分别是 High 和 Medium。
 
-Terra 在这个榜单里的分数不高，但作者实测认为它快且便宜，因此用 Terra xhigh + Fast 做调研取证和思路已定的代码。复杂或拿不准的代码则交给 Sol xhigh + Fast。这套选择同时考虑任务能力、执行速度和成本。
+## 思考强度与速度分别记录
 
-## 深度与速度分别记录
+思考强度决定模型在推理上投入多少。默认用标准速度。只有用户坐在电脑前等结果，且没要求保持标准速度时，才开 Fast。
 
-深度控制模型投入多少推理预算；Fast 是服务速度档位，通常涉及资源与费用。模型、深度、速度组成三个独立字段。模板中任何一项都不能省略；需要沿用设置时，先读取并填入具体值。
-
-Codex 配置支持 `model_reasoning_effort` 与 `service_tier`。示例使用 `service_tier = "fast"`；当前官方源码也处理该历史名称。启动脚本从角色档案读取这两项参数，并随任务记录运行回执。[Codex 配置参考](https://developers.openai.com/codex/config-reference/) · [Fast 模式](https://developers.openai.com/codex/speed/) · [配置实现](https://github.com/openai/codex/blob/main/codex-rs/config/src/config_toml.rs)
+启动脚本分别传入模型、思考强度 `model_reasoning_effort` 和速度 `service_tier`。五份档案的速度都是 `default`。加 `-Fast` 只把这一次的速度改为 `fast`，思考强度保持原值。[Codex 配置参考](https://developers.openai.com/codex/config-reference/) · [Fast 模式](https://developers.openai.com/codex/speed/) · [配置实现](https://github.com/openai/codex/blob/main/codex-rs/config/src/config_toml.rs)
 
 ## 一份完整的启动回执
 
 ```text
-角色：complex-code
-请求模型：gpt-6.1-sol
-请求深度：xhigh
-请求速度：fast
+角色：developer
+请求模型：gpt-6.3-astra
+请求深度：high
+请求速度：default
 实际模型：由运行端填写
 实际深度：已核实值；无法读取时写未核实
 实际服务档位：响应记录中的值；没有回执时写未知
@@ -61,6 +67,6 @@ Codex 配置支持 `model_reasoning_effort` 与 `service_tier`。示例使用 `s
 
 ## 复用配置
 
-[profiles.json](../templates/profiles.json) 是本仓库启动脚本使用的角色档案，格式属于本仓库。它不包含账号、令牌或真实机器路径。每个任务还需填写权限、范围、用户原话和验收条件。
+[profiles.json](../templates/profiles.json) 收录五个 Worker 档案。调研用 `researcher`，开发用 `developer`，测试用 `tester`，两位架构师分别用 `architect-a` 和 `architect-b`。用户、Leader 和顾问在这五个档案之外。
 
-[launch-worker.ps1](../scripts/launch-worker.ps1) 把档案转成显式 Codex 参数，Preview 用于查看生成的启动命令。智囊团按职责分工只审不干活：只出审查意见，执行回到 Worker；启动方式与权限沿用运行环境。
+[launch-worker.ps1](../scripts/launch-worker.ps1) 从档案读取参数。加 `-Preview` 可以先看命令。权限、范围、用户原话和验收条件写在[任务书](../templates/task.md)里。
